@@ -33,7 +33,7 @@ public class PublicationController {
     }
 
     @GetMapping("/search")
-    public List<PublicationResponse> search(@Valid SearchRequest request) {
+    public List<PublicationResponse> search(@Valid @RequestBody SearchRequest request) {
         return publicationService.search(request);
     }
 }
