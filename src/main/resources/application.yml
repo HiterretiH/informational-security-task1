@@ -1,0 +1,13 @@
+jwt:
+  secret: ${JWT_SECRET:}
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/task1
+    username:
+    password:
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
