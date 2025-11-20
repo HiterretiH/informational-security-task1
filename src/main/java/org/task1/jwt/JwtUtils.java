@@ -15,7 +15,7 @@ public class JwtUtils {
     @Value("${jwt.secret}")
     private String jwtSecretBase64;
 
-    private final long jwtExpirationMs = 86_400_000;
+    private static final long JWT_EXPIRATION_MS = 86_400_000;
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(Base64.getDecoder().decode(jwtSecretBase64));
@@ -23,7 +23,7 @@ public class JwtUtils {
 
     public String generateJwtToken(String username) {
         Date now = new Date();
-        Date expiryDate = new Date(now.getTime() + jwtExpirationMs);
+        Date expiryDate = new Date(now.getTime() + JWT_EXPIRATION_MS);
 
         return Jwts.builder()
                 .subject(username)
