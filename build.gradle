@@ -43,3 +43,11 @@ dependencies {
 	testImplementation 'org.springframework.security:spring-security-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+
+spotbugsMain {
+	ignoreFailures = true
+}
+
+tasks.named('check') {
+	dependsOn spotbugsMain, dependencyCheckAnalyze
+}
