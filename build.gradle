@@ -50,8 +50,41 @@ dependencyManagement {
 	}
 }
 
+dependencyCheck {
+	nvd.apiKey = System.getenv('NVD_API_KEY') ?: ''
+
+	analyzers {
+		nodeEnabled = false
+	}
+
+	data {
+		directory = "${System.getProperty('user.home')}/dependency-check-data"
+	}
+
+	format = 'ALL'
+	suppressionFiles = []
+	autoUpdate = true
+	failOnError = true
+}
+
 spotbugsMain {
-	ignoreFailures = true
+	reports {
+		html {
+			enabled = true
+			destination = file("$buildDir/reports/spotbugs/main.html")
+			stylesheet = 'fancy-hist.xsl'  // Стильный дизайн (встроен в SpotBugs)
+		}
+
+		xml {
+			enabled = true
+			destination = file("$buildDir/reports/spotbugs/main.xml")
+		}
+
+		sarif {
+			enabled = true
+			destination = file("$buildDir/reports/spotbugs/main.sarif")
+		}
+	}
 }
 
 tasks.named('check') {
